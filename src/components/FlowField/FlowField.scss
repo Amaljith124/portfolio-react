@@ -1,0 +1,18 @@
+.flow-field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: .55;
+    -webkit-mask-image: radial-gradient(ellipse 80% 75% at 55% 45%, #000 20%, transparent 80%);
+    mask-image: radial-gradient(ellipse 80% 75% at 55% 45%, #000 20%, transparent 80%);
+    animation: flow-in 2.4s ease both .3s;
+}
+
+@keyframes flow-in {
+    from {
+        opacity: 0;
+    }
+}

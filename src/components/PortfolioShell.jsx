@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import { PortfolioProvider, usePortfolio } from '../context/PortfolioContext';
 import { DEFAULT_PORTFOLIO_SLUG } from '../data/defaultPortfolio';
@@ -6,9 +6,11 @@ import Home from '../pages/Home/Home';
 import ProjectDetail from '../pages/ProjectDetail/ProjectDetail';
 import Navbar from './Navbar/Navbar';
 import Footer from './Footer/Footer';
-import ChatWidget from './ChatWidget/ChatWidget';
 import ScrollToHash from './ScrollToHash';
 import PortfolioSkeleton from './Skeleton/PortfolioSkeleton';
+
+// the chat widget is its own chunk, so it does not hold up the first paint of the portfolio
+const ChatWidget = lazy(() => import('./ChatWidget/ChatWidget'));
 
 function Message({ title, text, retry }) {
   return (
@@ -41,7 +43,7 @@ function Page() {
         </Routes>
         <Footer />
         {/* the server also refuses the chat API when the flag is off: hiding the widget is only the visible half */}
-        {features.isAssistantEnabled && <ChatWidget />}
+        {features.isAssistantEnabled && <Suspense fallback={null}><ChatWidget /></Suspense>}
       </>
     );
   }

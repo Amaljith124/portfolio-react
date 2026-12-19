@@ -181,6 +181,154 @@ export const defaultPortfolio = {
     },
     "projects": [
       {
+        "icon": "Bot",
+        "slug": "tabletender",
+        "title": "TableTender",
+        "summary": "An AI waiter for cafes and restaurants. Guests scan the QR code on their table, chat with an agent that knows the menu and build the order together, while staff watch every table live and accept each order.",
+        "category": "Applied AI · Live product",
+        "featured": true,
+        "image": {
+          "src": "/images/projects/tabletender/landing.webp",
+          "alt": "The TableTender landing page with a live dining room view"
+        },
+        "tagline": "Every table gets a waiter the moment guests sit down.",
+        "description": "A multi-tenant ordering platform I designed and built end to end as a personal project: a guest chat page, a staff dashboard with a live floor plan, and an admin site for onboarding venues. An AI waiter answers menu questions, recommends dishes, fills a shared table cart and places the order, and staff accept every order before it reaches the kitchen.",
+        "links": [
+          {
+            "label": "Try it live",
+            "href": "https://tabletender-web.pages.dev",
+            "primary": true
+          },
+          {
+            "label": "Staff sign-in",
+            "href": "https://tabletender-web.pages.dev/login"
+          },
+          {
+            "label": "Admin site",
+            "href": "https://tabletender-admin.pages.dev"
+          }
+        ],
+        "highlights": [
+          {
+            "icon": "Bot",
+            "title": "AI waiter",
+            "text": "A LangGraph agent on Gemini with tools for the menu, the cart, orders and calling staff. It recommends, answers questions and builds the order in the guest's language."
+          },
+          {
+            "icon": "Database",
+            "title": "Menu search, not menu in the prompt",
+            "text": "One search_menu tool combines exact SQL filters with pgvector ranking, so prices and availability are always live and the prompt stays small."
+          },
+          {
+            "icon": "Layers",
+            "title": "Live 2D floor",
+            "text": "A react-konva floor plan shows every table's state in real time over Socket.IO: ordering, in the kitchen, ready, bill requested or needing staff."
+          },
+          {
+            "icon": "Puzzle",
+            "title": "Shared table cart",
+            "text": "Everyone at the table adds to one cart. The first guest to order becomes the host, others can take over, and the host role moves on when the host leaves."
+          },
+          {
+            "icon": "Zap",
+            "title": "Guards against prank orders",
+            "text": "Location checks, order limits, read-back before ordering and staff acceptance of every order keep the kitchen safe from fake orders."
+          },
+          {
+            "icon": "Sparkles",
+            "title": "Dashboard and admin",
+            "text": "Sales by day, peak hours, item popularity and guest sessions for staff, and a multi-tenant admin site with audit logs for the platform."
+          }
+        ],
+        "gallery": [
+          {
+            "src": "/images/projects/tabletender/landing.webp",
+            "alt": "TableTender landing page",
+            "caption": "The landing page, with a Try it live button that opens a real table at the demo cafe.",
+            "frame": "browser",
+            "width": 1389,
+            "height": 868
+          },
+          {
+            "src": "/images/projects/tabletender/guest-chat.webp",
+            "alt": "The guest chat with the AI waiter adding a dish to the cart",
+            "caption": "The guest chat: the AI waiter adds a dish to the shared cart and suggests a drink.",
+            "frame": "phone",
+            "width": 500,
+            "height": 545
+          },
+          {
+            "src": "/images/projects/tabletender/floor.webp",
+            "alt": "The staff floor view with tables and their live states",
+            "caption": "The staff floor: every table's state, live.",
+            "frame": "browser",
+            "width": 1400,
+            "height": 790
+          },
+          {
+            "src": "/images/projects/tabletender/dashboard.webp",
+            "alt": "The staff dashboard with sales by day and peak hours",
+            "caption": "The staff dashboard: sales, peak hours and categories.",
+            "frame": "browser",
+            "width": 1400,
+            "height": 790
+          }
+        ],
+        "architecture": [
+          {
+            "title": "Guest and staff site",
+            "text": "React 18, MUI, react-konva and Socket.IO client, on Cloudflare Pages."
+          },
+          {
+            "title": "API server",
+            "text": "Node.js and Express with raw SQL, JWT auth, Socket.IO rooms and numbered database update scripts, on Render."
+          },
+          {
+            "title": "Agent server",
+            "text": "FastAPI, LangGraph and Gemini with tool calling, RAG over menu items and venue documents, on Render."
+          },
+          {
+            "title": "Database",
+            "text": "PostgreSQL with pgvector on Neon, one schema per area: venue, menu, chat, ordering, RAG and audit."
+          }
+        ],
+        "contribution": [
+          "Designed the product, the database and the API contract, and built all four repositories.",
+          "Built the AI waiter's graph, tools and prompts, with a backup model when the main model is overloaded.",
+          "Built the live floor, order flow and staff dashboard with real-time updates.",
+          "Set up CI on GitHub Actions and hosting on Cloudflare Pages, Render and Neon, with a public demo cafe that resets every day."
+        ],
+        "technologies": [
+          "React",
+          "Node.js",
+          "FastAPI",
+          "LangGraph",
+          "Gemini",
+          "PostgreSQL",
+          "pgvector",
+          "Socket.IO",
+          "react-konva"
+        ],
+        "demo": {
+          "title": "Look around yourself",
+          "note": "Public demo logins for the Harbor & Pine demo cafe. It is read-only where it matters and resets to fresh sample data every day. The servers sleep when idle, so the first load can take up to a minute.",
+          "accounts": [
+            {
+              "label": "Staff dashboard",
+              "email": "demo-cafe@example.com",
+              "password": "TableTender-Demo-2026",
+              "href": "https://tabletender-web.pages.dev/login"
+            },
+            {
+              "label": "Platform admin",
+              "email": "demo-admin@example.com",
+              "password": "TableTender-Demo-2026",
+              "href": "https://tabletender-admin.pages.dev"
+            }
+          ]
+        }
+      },
+      {
         "slug": "ai-hotel-guest-support-agent",
         "icon": "Bot",
         "title": "AI Hotel Guest Support Agent",
