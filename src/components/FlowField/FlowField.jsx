@@ -34,6 +34,7 @@ export default function FlowField() {
       let height = 0;
       let particles = [];
       let frame = 0;
+      let tick = 0;
       let visible = true;
       let accent = readAccent();
       let lastAccentRead = 0;
@@ -63,9 +64,11 @@ export default function FlowField() {
         } else {
           // the colour was read less than a second ago
         }
-        // fade the previous frame instead of clearing it, which leaves the trails
+        // fade the previous frame instead of clearing it, which leaves the trails. A small fade alone stalls at
+        // very faint pixels (8-bit rounding), so every half second a stronger pass clears that leftover haze.
+        tick += 1;
         context.globalCompositeOperation = 'destination-out';
-        context.fillStyle = `rgba(0, 0, 0, ${FADE})`;
+        context.fillStyle = `rgba(0, 0, 0, ${tick % 30 === 0 ? 0.25 : FADE})`;
         context.fillRect(0, 0, width, height);
         context.globalCompositeOperation = 'source-over';
         context.strokeStyle = accent;
