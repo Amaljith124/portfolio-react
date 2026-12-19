@@ -242,3 +242,81 @@
 .project-art .art-label {
     z-index: 1;
 }
+// "Live demo" pill on a project that has public links (portfolio JSON project.links)
+.art-live {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #0b1018b8;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.art-live .status-dot {
+    --ring: #42c98c88;
+    width: 7px;
+    height: 7px;
+    background: #42c98c;
+    animation: pulse-ring 2s infinite;
+}
+
+// The flagship card: two columns wide, the picture shown whole, and the text beside it on large screens
+@media (min-width: 901px) {
+    .project-card.is-wide {
+        grid-column: span 2;
+        flex-direction: row;
+    }
+
+    .project-card.is-wide .project-art {
+        flex: 1.35;
+        height: auto;
+        min-height: 300px;
+    }
+
+    .project-card.is-wide .project-body {
+        flex: 1;
+        padding: 28px;
+    }
+
+    .project-card.is-wide .project-body h3 {
+        font-size: 24px;
+    }
+}
+
+.project-card.is-wide .art-orbit,
+.project-card.is-wide .art-icon {
+    display: none;
+}
+
+.project-card.is-wide .art-image {
+    object-position: top left;
+    transition: transform 1.2s cubic-bezier(.22, 1, .36, 1);
+}
+
+.project-card.is-wide:hover .art-image {
+    transform: scale(1.04);
+}
+
+.project-card.is-wide .project-art::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 46%;
+    background: linear-gradient(transparent, #0b1018c4);
+    pointer-events: none;
+}
+
+.project-card.is-wide .art-label,
+.project-card.is-wide .art-number {
+    z-index: 2;
+}

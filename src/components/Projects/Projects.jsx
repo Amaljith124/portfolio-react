@@ -10,6 +10,9 @@ import './Projects.scss';
 function ProjectCard({ project, index, basePath }) {
   const cardRef = useRef(null);
   const Icon = getIcon(project.icon);
+  // the first project with a picture gets a wide card that shows the picture whole (the flagship)
+  const isWide = index === 0 && Boolean(project.image && project.image.src);
+  const isLive = (project.links || []).length > 0;
 
   // Gentle 3D tilt and a light spot that follows the pointer.
   function tilt(event) {
@@ -37,13 +40,14 @@ function ProjectCard({ project, index, basePath }) {
     }
   }
 
-  return <Link to={`${basePath}/projects/${project.slug}`} className="project-card" ref={cardRef} onMouseMove={tilt} onMouseLeave={reset}>
+  return <Link to={`${basePath}/projects/${project.slug}`} className={`project-card ${isWide ? 'is-wide' : ''}`.trim()} ref={cardRef} onMouseMove={tilt} onMouseLeave={reset}>
     <div className={`project-art art-${(index % 4) + 1}`}>
-      {project.image && project.image.src && <img className="art-image" src={project.image.src} alt={project.image.alt || project.title} />}
+      {project.image && project.image.src && <img className="art-image" src={project.image.src} alt={project.image.alt || project.title} loading="lazy" decoding="async" />}
       <span className="art-number">0{index + 1}</span>
       <i className="art-orbit" /><i className="art-orbit second" />
       <span className="art-icon"><Icon size={32} strokeWidth={1.6} /></span>
       <span className="art-label">{project.category}</span>
+      {isLive && <span className="art-live"><i className="status-dot" /> Live demo</span>}
     </div>
     <div className="project-body">
       <h3>{project.title}</h3>

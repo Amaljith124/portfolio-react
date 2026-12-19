@@ -58,6 +58,32 @@ html.theme-fade *::after {
   transition: background-color .55s ease, color .55s ease, border-color .55s ease, box-shadow .55s ease, fill .55s ease, stroke .55s ease !important;
 }
 
+// A card with the "spotlight" class lights up under the pointer (utils/spotlight.js sets --gx / --gy)
+.spotlight {
+  --gx: 50%;
+  --gy: 50%;
+}
+
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--gx) var(--gy), color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%);
+  transition: opacity .4s;
+}
+
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+// Magnetic buttons (hooks/useMagnetic.js) ease back to their place when the pointer leaves
+.is-magnetic {
+  transition: translate .45s cubic-bezier(.22, 1, .36, 1), transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s, background-color .3s, border-color .3s, color .3s;
+}
+
 // Buttons and links shared by every section
 .button {
   position: relative;
